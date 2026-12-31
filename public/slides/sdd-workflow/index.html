@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先寫清楚，再動手｜/sdd 流程規範</title>
+<meta name="description" content="以 SDD 為概念、與 AI 協作開發的流程規範簡報。">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px;
+    background: #1a1a1a;
+    color: #d0d0d0;
+    font-family: "Helvetica Neue", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    font-size: 14px;
+  }
+  .deck {
+    width: 100%;
+    /* 讓 16:9 的投影片在寬螢幕上不超出視窗高度 */
+    max-width: min(1280px, calc((100vh - 96px) * 16 / 9));
+  }
+  .deck img {
+    display: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #fff;
+    cursor: pointer;
+  }
+  .deck img.on { display: block; }
+  .bar { display: flex; align-items: center; gap: 16px; }
+  button, a {
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 1px solid #6e6e6e;
+    border-radius: 4px;
+    padding: 6px 14px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  button:hover, a:hover { background: #333; }
+  button:disabled { opacity: 0.35; cursor: default; background: none; }
+  #count { min-width: 4.5em; text-align: center; }
+</style>
+<!-- 沒有 JavaScript 時把全部投影片由上往下排出來 -->
+<noscript><style>.deck img { display: block; margin-bottom: 16px; }</style></noscript>
+</head>
+<body>
+<main class="deck" id="deck">
+  <img src="01.jpg" alt="第 1 頁：先寫清楚，再動手">
+  <img src="02.jpg" alt="第 2 頁：一套與 AI 協作開發的流程規範" loading="lazy">
+  <img src="03.jpg" alt="第 3 頁：四個階段" loading="lazy">
+  <img src="04.jpg" alt="第 4 頁：提案，先把事情寫清楚" loading="lazy">
+  <img src="05.jpg" alt="第 5 頁：實作，一條任務跑一輪" loading="lazy">
+  <img src="06.jpg" alt="第 6 頁：誰做、誰審" loading="lazy">
+  <img src="07.jpg" alt="第 7 頁：什麼時候停下來等人" loading="lazy">
+  <img src="08.jpg" alt="第 8 頁：寫法與 review 的標準" loading="lazy">
+  <img src="09.jpg" alt="第 9 頁：犯過的錯會留給下一則" loading="lazy">
+  <img src="10.jpg" alt="第 10 頁：怎麼開始用" loading="lazy">
+  <img src="11.jpg" alt="第 11 頁：同一份規範裡的另外兩支指令" loading="lazy">
+  <img src="12.jpg" alt="第 12 頁：先寫清楚，再動手" loading="lazy">
+</main>
+<nav class="bar">
+  <button id="prev" type="button" aria-label="上一頁">←</button>
+  <span id="count" aria-live="polite"></span>
+  <button id="next" type="button" aria-label="下一頁">→</button>
+  <a href="sdd-workflow.pdf" download>下載 PDF</a>
+</nav>
+<script>
+  const slides = document.querySelectorAll('#deck img')
+  const prev = document.getElementById('prev')
+  const next = document.getElementById('next')
+  const count = document.getElementById('count')
+
+  // 網址的 #3 代表第 3 頁，重新整理或分享連結時留在同一頁
+  let current = Number(location.hash.slice(1)) - 1
+  if (!(current >= 0 && current < slides.length)) current = 0
+
+  function show(index) {
+    if (index < 0 || index >= slides.length) return
+    slides[current].classList.remove('on')
+    current = index
+    slides[current].classList.add('on')
+    count.textContent = `${current + 1} / ${slides.length}`
+    prev.disabled = current === 0
+    next.disabled = current === slides.length - 1
+    history.replaceState(null, '', `#${current + 1}`)
+  }
+
+  prev.addEventListener('click', () => show(current - 1))
+  next.addEventListener('click', () => show(current + 1))
+  document.getElementById('deck').addEventListener('click', () => show(current + 1))
+  document.addEventListener('keydown', (event) => {
+    // 焦點在按鈕或連結上時，空白鍵交給它們自己處理
+    const onControl = event.target.closest('button, a')
+    if (event.key === 'ArrowRight' || event.key === 'PageDown' || (event.key === ' ' && !onControl)) {
+      event.preventDefault()
+      show(current + 1)
+    }
+    if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+      event.preventDefault()
+      show(current - 1)
+    }
+  })
+
+  show(current)
+</script>
+</body>
+</html>

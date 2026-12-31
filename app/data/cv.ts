@@ -161,6 +161,11 @@ export const works = [
     href: '/profile',
   },
   {
+    title: 'SDD × AI 協作開發流程',
+    note: '簡報',
+    href: '/slides/sdd-workflow',
+  },
+  {
     title: 'Chrome Extension × Vue',
     note: '簡報',
     href: '/slides/0330-ext-vue',
